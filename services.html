@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services – Mohit Hospital</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f5f7fa;
+    }
+
+    /* NAVBAR */
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 5px 60px;
+        background: white;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    .logo img {
+        height: 70px;
+        width: 70px;
+        border-radius: 50%;
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    nav a {
+        text-decoration: none;
+        margin: 0 18px;
+        color: #333;
+        font-weight: 500;
+        font-size: 15px;
+    }
+    nav a:hover {
+        color: #0f6dfd;
+        border-bottom: 2px solid #0f6dfd;
+    }
+    .search-box input {
+        padding: 7px 12px;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        width: 150px;
+    }
+
+    /* SERVICES SECTION */
+    .services-box {
+        width: 80%;
+        margin: 50px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        text-align: center;
+    }
+    .services-box h2 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 25px;
+    }
+    .service-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    .service-card {
+        width: 250px;
+        background: #f8fafc;
+        border-radius: 10px;
+        padding: 18px;
+        margin: 12px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+        text-align: center;
+    }
+    .service-card img {
+        width: 48px;
+        margin-bottom: 10px;
+    }
+    .service-card h3 {
+        font-size: 18px;
+        color: #0f172a;
+    }
+    .service-card p {
+        font-size: 14px;
+        color: #555;
+        line-height: 1.5;
+        margin-top: 8px;
+    }
+
+    /* FOOTER */
+    footer{
+        background:#0f172a;
+        color:white;
+        padding:40px 60px;
+        display:flex;
+        justify-content: space-between;
+        flex-wrap:wrap;
+        font-size: 14px;
+        margin-top:40px;
+    }
+    footer .sec {
+        width:200px;
+        margin-bottom:20px;
+    }
+    footer h4{
+        margin-bottom:10px;
+        font-size:15px;
+        color:#38bdf8;
+    }
+    footer a{
+        display:block;
+        text-decoration:none;
+        color:white;
+        opacity:0.8;
+        margin:4px 0;
+    }
+    footer a:hover{
+        opacity:1;
+    }
+    footer p{
+        opacity:0.85;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        .service-card {
+            width: 100%;
+        }
+        footer {
+            text-align:center;
+            justify-content:center;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><img src="./logo.jpg" alt="Mohit Hospital Logo"></div>
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./services.html">Services</a>
+        <a href="./about.html">About Us</a>
+        <a href="./doctor.html">Our Doctor</a>
+        <a href="./appointment.html">Appointment</a>
+        <a href="./contact.html">Contact</a>
+    </nav>
+    <div class="search-box">
+        <input type="text" placeholder="Search…">
+    </div>
+</header>
+
+<div class="services-box">
+    <h2>Our Medical Services</h2>
+
+    <div class="service-list">
+
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png">
+            <h3>24×7 Emergency</h3>
+            <p>Immediate medical assistance with rapid response team and ambulance service.</p>
+        </div>
+
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1029/1029022.png">
+            <h3>Health Check Up</h3>
+            <p>Complete body checkup with diagnostic tests and physical examination.</p>
+        </div>
+
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966338.png">
+            <h3>Laboratory</h3>
+            <p>Modern labs equipped for blood tests, ECG, X-ray, scanning and diagnostics.</p>
+        </div>
+
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png">
+            <h3>General Medicine</h3>
+            <p>Treatment of fever, infections, diabetes, hypertension and more.</p>
+        </div>
+
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3774/3774300.png">
+            <h3>Cardiology</h3>
+            <p>Heart specialist care for chest pain, heart disease and monitoring.</p>
+        </div>
+
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3774/3774301.png">
+            <h3>Pediatrics</h3>
+            <p>Health care for infants, children and teenagers from birth to age 18.</p>
+        </div>
+
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1674/1674291.png">
+            <h3>Gynecology</h3>
+            <p>Women’s reproductive health, pregnancy consultation and maternity care.</p>
+        </div>
+
+        <div class="service-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3017/3017248.png">
+            <h3>Orthopedics</h3>
+            <p>Bone, joint and muscle treatments including fractures and arthritis.</p>
+        </div>
+
+    </div>
+</div>
+
+
+<footer>
+    <div class="sec">
+        <h4>Mohit Hospital</h4>
+        <p>Your health is our priority.</p>
+    </div>
+
+    <div class="sec">
+        <h4>Quick Links</h4>
+        <a href="./index.html">Home</a>
+        <a href="./appointment.html">Appointment</a>
+        <a href="./doctor.html">Doctors</a>
+        <a href="./contact.html">Contact</a>
+    </div>
+
+    <div class="sec">
+        <h4>Contact</h4>
+        <p>📍 Bangalore, India</p>
+        <p>📞 +91 77660 04292</p>
+        <p>✉ support@mohithospital.com</p>
+    </div>
+</footer>
+
+</body>
+</html>

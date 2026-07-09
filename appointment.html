@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment</title>
+</head>
+<body>
+    <!-- APPOINTMENT FORM SECTION -->
+<section id="appointment" style="width:80%; margin:60px auto; background:white; padding:25px 30px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.15);">
+
+    <h2 style="font-size:30px; font-weight:700; color:#0f172a; text-align:center; margin-bottom:25px;">
+        Book an Appointment
+    </h2>
+
+    <form id="appointForm">
+
+        <label style="font-weight:bold;">Full Name:</label><br>
+        <input type="text" id="name" required placeholder="Enter your name" 
+            style="width:100%; padding:10px; margin-bottom:14px; border:1px solid #ccc; border-radius:5px;"><br>
+
+        <label style="font-weight:bold;">Contact Number:</label><br>
+        <input type="tel" id="contact" required placeholder="Enter phone number"
+            style="width:100%; padding:10px; margin-bottom:14px; border:1px solid #ccc; border-radius:5px;"><br>
+
+        <label style="font-weight:bold;">Select Doctor:</label><br>
+        <select id="doctor" required style="width:100%; padding:10px; margin-bottom:14px; border:1px solid #ccc; border-radius:5px;">
+            <option value="">-- Choose Doctor --</option>
+            <option>Dr. Arjun Mehta (General Physician)</option>
+            <option>Dr. Neha Kapoor (Pediatrician)</option>
+            <option>Dr. Rahul Verma (Orthopedic Surgeon)</option>
+            <option>Dr. Ananya Sharma (Cardiologist)</option>
+            <option>Dr. Kavita Menon (Dermatologist)</option>
+            <option>Dr. Vivek Saini (Neurologist)</option>
+            <option>Dr. Ayesha Khan (Gynecologist)</option>
+            <option>Dr. Varun Desai (ENT Specialist)</option>
+            <option>Dr. Priya Natarajan (Eye Specialist)</option>
+            <option>Dr. Rohit Malhotra (Nephrologist)</option>
+            <option>Dr. Meera Subramaniam (Oncologist)</option>
+            <option>Dr. Faizan Ali (Radiologist)</option>
+            <option>Dr. Sneha Reddy (Psychiatrist)</option>
+            <option>Dr. Harshvardhan Ray (Pulmonologist)</option>
+            <option>Dr. Ritu Garg (Endocrinologist)</option>
+        </select><br>
+
+        <label style="font-weight:bold;">Appointment Date:</label><br>
+        <input type="date" id="date" required 
+            style="width:100%; padding:10px; margin-bottom:14px; border:1px solid #ccc; border-radius:5px;"><br>
+
+        <label style="font-weight:bold;">Symptoms / Notes (optional):</label><br>
+        <textarea id="symptoms" placeholder="Describe symptoms..."
+            style="width:100%; padding:10px; margin-bottom:18px; border:1px solid #ccc; border-radius:5px; height:90px;"></textarea><br>
+
+        <button type="submit"
+            style="padding:12px 20px; background:#0f6dfd; color:white; border:none; border-radius:5px; font-size:16px; cursor:pointer;">
+            Submit Appointment
+        </button>
+    </form>
+
+    <div id="output" style="margin-top:25px; padding:15px; background:#e2f1ff; border-radius:8px; display:none;"></div>
+</section>
+
+
+<script>
+document.getElementById("appointForm").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let contact = document.getElementById("contact").value.trim();
+    let doctor = document.getElementById("doctor").value.trim();
+    let date = document.getElementById("date").value.trim();
+    let symptoms = document.getElementById("symptoms").value.trim();
+
+    if(name === "" || contact === "" || doctor === "" || date === ""){
+        alert("Please fill all required fields!");
+        return;
+    }
+
+    let outputText = `
+        Appointment Confirmed ✅<br><br>
+        <strong>Name:</strong> ${name}<br>
+        <strong>Contact:</strong> ${contact}<br>
+        <strong>Doctor:</strong> ${doctor}<br>
+        <strong>Date:</strong> ${date}<br>
+        <strong>Symptoms:</strong> ${symptoms ? symptoms : "Not Provided"}<br>
+    `;
+
+    document.getElementById("output").style.display = "block";
+    document.getElementById("output").innerHTML = outputText;
+7
+    // save as text file
+    const fileContent = `Name: ${name}\nContact: ${contact}\nDoctor: ${doctor}\nDate: ${date}\nSymptoms: ${symptoms}`;
+    const blob = new Blob([fileContent], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.download = "appointment.txt";
+    link.href = window.URL.createObjectURL(blob);
+    link.click();
+});
+</script>
+
+</body>
+</html>

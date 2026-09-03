@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pharmacy | Mohit Hospital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f5f7fa;
+}
+header{
+    background:#0f6dfd;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+header a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    margin:30px auto;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:20px;
+}
+.card{
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.15);
+    text-align:center;
+}
+.card h3{
+    font-size:16px;
+    margin-bottom:6px;
+}
+.card p{
+    margin:4px 0;
+}
+.price{
+    font-weight:bold;
+    color:#0f6dfd;
+}
+.card input{
+    width:60px;
+    padding:5px;
+    margin-top:5px;
+}
+.card button{
+    margin-top:8px;
+    padding:8px 14px;
+    background:#0f6dfd;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+.card button:hover{
+    background:#0b50cb;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🩺 Mohit Hospital Pharmacy</h2>
+    <a href="cart.html">🛒 View Cart</a>
+</header>
+
+<div class="container">
+<div class="grid">
+
+<!-- MEDICINES (50+) -->
+<script>
+const medicines = [
+["Paracetamol 500mg",20],["Ibuprofen 400mg",45],["Aspirin",30],["Azithromycin 250mg",120],
+["Amoxicillin 500mg",110],["Cetirizine",25],["Vitamin C Tablets",80],["Vitamin D3",150],
+["Calcium Tablets",90],["Cough Syrup",95],["Benadryl Syrup",110],["ORS Powder",20],
+["Digene Antacid",60],["Gelusil",55],["Pantoprazole",85],["Ranitidine",70],
+["Metformin",65],["Insulin Injection",420],["BP Monitor Tablets",140],["Crocin Advance",35],
+["Dolo 650",30],["Brufen",50],["Neurobion Forte",95],["Becosules Capsules",85],
+["Zincovit",75],["Liv 52",130],["Volini Spray",210],["Moov Cream",180],
+["Vicks Inhaler",60],["Betadine Ointment",90],["Cremaffin Syrup",120],["Electral",25],
+["Domperidone",70],["Ondansetron",80],["Atorvastatin",110],["Ecosprin",45],
+["Montelukast",90],["Allegra",120],["Sinarest",65],["Cold Act",55],
+["Omez Capsules",95],["Pan 40",105],["Thyronorm",150],["Shelcal",100],
+["Zerodol SP",130],["B-Complex",60],["Cofsils Lozenges",40],["Supradyn",125]
+];
+
+function addToCart(name,price,qtyId){
+    let qty = document.getElementById(qtyId).value;
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({name,price,quantity:qty});
+    localStorage.setItem("cart",JSON.stringify(cart));
+    alert(name+" added to cart");
+}
+
+medicines.forEach((m,i)=>{
+document.write(`
+<div class="card">
+    <h3>${m[0]}</h3>
+    <p class="price">₹${m[1]}</p>
+    <input type="number" id="q${i}" value="1" min="1"><br>
+    <button onclick="addToCart('${m[0]}',${m[1]},'q${i}')">Add to Cart</button>
+</div>
+`);
+});
+</script>
+
+</div>
+</div>
+
+</body>
+</html>

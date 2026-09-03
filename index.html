@@ -170,6 +170,83 @@
         opacity:0.85;
     }
 
+    /* CHATBOT */
+    #chatbot-container {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 320px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 1000;
+        font-family: Arial, sans-serif;
+    }
+    #chatbot-header {
+        background: #0f6dfd;
+        color: white;
+        padding: 15px;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+    #chatbot-body {
+        display: none;
+        flex-direction: column;
+        height: 350px;
+    }
+    #chat-messages {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        background: #f9f9f9;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .msg {
+        max-width: 80%;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+    .msg.bot {
+        background: #e2e8f0;
+        align-self: flex-start;
+        color: #333;
+    }
+    .msg.user {
+        background: #0f6dfd;
+        color: white;
+        align-self: flex-end;
+    }
+    #chatbot-input {
+        display: flex;
+        border-top: 1px solid #ddd;
+    }
+    #chatbot-input input {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        outline: none;
+    }
+    #chatbot-input button {
+        padding: 0 15px;
+        background: #0f6dfd;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    #chatbot-input button:hover {
+        background: #0b50cb;
+    }
+
     /* RESPONSIVENESS */
     @media (max-width: 768px) {
         header {
@@ -209,8 +286,10 @@
         <a href="./services.html">Services</a>
         <a href="./about.html">About Us</a>
         <a href="./doctor.html">Our Doctor</a>
-        <a href="./appointment.html">Appointment</a>
+        <a href="./registration.php">Appointment</a>
         <a href="./contact.html">Contact</a>
+        <a href="./pharmacy.html">Pharmacy</a>
+        <a href="./cart.html">Cart</a>
     </nav>
     <div class="search-box">
         <input type="text" placeholder="Search…">
@@ -220,7 +299,7 @@
 <section class="hero">
     <h1>YOUR HEALTH IS OUR PRIORITY</h1>
     <p>Experience the best medical services that prioritize your health and well-being.</p>
-    <button onclick="window.location.href='./appointment.html'">Book an Appointment</button>
+    <button onclick="window.location.href='./registration.php'">Book an Appointment</button>
 </section>
 
 <div class="services">
@@ -247,9 +326,10 @@
     <div class="sec">
         <h4>Quick Links</h4>
         <a href="./index.html">Home</a>
-        <a href="./appointment.html">Appointment</a>
+        <a href="./registration.html">Appointment</a>
         <a href="./doctor.html">Doctors</a>
         <a href="./contact.html">Contact</a>
+        <a href="./pharmacy.html">Pharmacy</a>
     </div>
 
     <div class="sec">
@@ -259,6 +339,65 @@
         <p>✉ support@mohithospital.com</p>
     </div>
 </footer>
+
+<!-- Chatbot UI -->
+<div id="chatbot-container">
+    <div id="chatbot-header" onclick="toggleChat()">
+        <span>AI Doctor Assistant</span>
+        <span>💬</span>
+    </div>
+    <div id="chatbot-body">
+        <div id="chat-messages">
+            <div class="msg bot">Hello! Describe your symptoms, and I'll recommend the best doctor for you.</div>
+        </div>
+        <div id="chatbot-input">
+            <input type="text" id="chat-input-field" placeholder="Type symptoms here...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleChat() {
+        const body = document.getElementById('chatbot-body');
+        body.style.display = body.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    async function sendMessage() {
+        const inputField = document.getElementById('chat-input-field');
+        const message = inputField.value.trim();
+        if (!message) return;
+
+        addMessage(message, 'user');
+        inputField.value = '';
+
+        try {
+            const res = await fetch('chat.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message })
+            });
+            const data = await res.json();
+            
+            if (data.reply) {
+                addMessage(data.reply, 'bot');
+            } else if (data.error) {
+                addMessage("Error: " + data.error, 'bot');
+            }
+        } catch (e) {
+            addMessage("Failed to connect to AI.", 'bot');
+        }
+    }
+
+    function addMessage(text, sender) {
+        const chatMsgs = document.getElementById('chat-messages');
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'msg ' + sender;
+        msgDiv.innerText = text;
+        chatMsgs.appendChild(msgDiv);
+        chatMsgs.scrollTop = chatMsgs.scrollHeight;
+    }
+</script>
 
 </body>
 </html>

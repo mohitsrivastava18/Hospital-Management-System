@@ -3,201 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact – Mohit Hospital</title>
+<title>Contact | Mohit Hospital</title>
 
 <style>
-    body {
-        margin: 0;
-        font-family: Arial, Helvetica, sans-serif;
-        background: #f5f7fa;
-    }
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+}
 
-    /* NAVBAR */
+/* NAVBAR */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 60px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo img {
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+}
+nav a {
+    text-decoration: none;
+    margin: 0 18px;
+    color: #333;
+    font-weight: 500;
+    font-size: 15px;
+}
+nav a:hover,
+nav a.active {
+    color: #0f6dfd;
+    border-bottom: 2px solid #0f6dfd;
+}
+.search-box input {
+    padding: 7px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    width: 150px;
+}
+
+/* CONTACT SECTION */
+.contact-box {
+    width: 80%;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.contact-box h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: center;
+    margin-bottom: 25px;
+}
+.info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    line-height: 1.7;
+}
+.details {
+    width: 42%;
+    font-size: 16px;
+}
+.details p {
+    margin: 10px 0;
+}
+.form-box {
+    width: 50%;
+}
+.form-box input,
+.form-box textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    font-size: 15px;
+}
+.form-box button {
+    background: #0f6dfd;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.form-box button:hover {
+    background: #0b50cb;
+}
+
+/* FOOTER */
+footer{
+    background:#0f172a;
+    color:white;
+    padding:40px 60px;
+    display:flex;
+    justify-content: space-between;
+    flex-wrap:wrap;
+    font-size: 14px;
+    margin-top:40px;
+}
+footer .sec {
+    width:200px;
+    margin-bottom:20px;
+}
+footer h4{
+    margin-bottom:10px;
+    font-size:15px;
+    color:#38bdf8;
+}
+footer a{
+    display:block;
+    text-decoration:none;
+    color:white;
+    opacity:0.8;
+    margin:4px 0;
+}
+footer a:hover{
+    opacity:1;
+}
+footer p{
+    opacity:0.85;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
     header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 5px 60px;
-        background: white;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        position: sticky;
-        top: 0;
-        z-index: 100;
-    }
-    .logo img {
-        height: 70px;
-        width: 70px;
-        border-radius: 50%;
+        flex-direction: column;
+        gap: 8px;
     }
     nav {
-        display: flex;
-        flex-wrap: wrap;
-    }
-    nav a {
-        text-decoration: none;
-        margin: 0 18px;
-        color: #333;
-        font-weight: 500;
-        font-size: 15px;
-    }
-    nav a:hover {
-        color: #0f6dfd;
-        border-bottom: 2px solid #0f6dfd;
-    }
-    .search-box input {
-        padding: 7px 12px;
-        border: 1px solid #ccc;
-        border-radius: 20px;
-        width: 150px;
-    }
-
-    /* CONTACT SECTION */
-    .contact-box {
-        width: 80%;
-        margin: 50px auto;
-        background: white;
-        padding: 30px;
-        border-radius: 10px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    }
-    .contact-box h2 {
-        font-size: 30px;
-        font-weight: 700;
-        color: #0f172a;
-        text-align: center;
-        margin-bottom: 25px;
+        justify-content:center;
     }
     .info {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        line-height: 1.7;
+        flex-direction: column;
     }
-    .details {
-        width: 42%;
-        font-size: 16px;
-    }
-    .details p {
-        margin: 10px 0;
-    }
+    .details,
     .form-box {
-        width: 50%;
-    }
-    .form-box input, .form-box textarea {
         width: 100%;
-        padding: 10px;
-        margin: 8px 0;
-        border-radius: 6px;
-        border: 1px solid #aaa;
-        font-size: 15px;
     }
-    .form-box button {
-        background: #0f6dfd;
-        color: white;
-        border: none;
-        padding: 12px 20px;
-        border-radius: 6px;
-        font-size: 15px;
-        cursor: pointer;
-        margin-top: 10px;
+    footer {
+        text-align: center;
+        justify-content:center;
     }
-    .form-box button:hover {
-        background: #0b50cb;
-    }
-
-    /* FOOTER */
-    footer{
-        background:#0f172a;
-        color:white;
-        padding:40px 60px;
-        display:flex;
-        justify-content: space-between;
-        flex-wrap:wrap;
-        font-size: 14px;
-        margin-top:40px;
-    }
-    footer .sec {
-        width:200px;
-        margin-bottom:20px;
-    }
-    footer h4{
-        margin-bottom:10px;
-        font-size:15px;
-        color:#38bdf8;
-    }
-    footer a{
-        display:block;
-        text-decoration:none;
-        color:white;
-        opacity:0.8;
-        margin:4px 0;
-    }
-    footer a:hover{
-        opacity:1;
-    }
-    footer p{
-        opacity:0.85;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-        .info { flex-direction: column; }
-        .details, .form-box { width: 100%; }
-        footer {
-            text-align: center;
-            justify-content:center;
-        }
-    }
+}
 </style>
 </head>
+
 <body>
 
+<!-- NAVBAR -->
 <header>
-    <div class="logo"><img src="./logo.jpg" alt="Mohit Hospital Logo"></div>
+    <div class="logo">
+        <img src="./logo.jpg" alt="Mohit Hospital Logo">
+    </div>
+
     <nav>
         <a href="./index.html">Home</a>
         <a href="./services.html">Services</a>
         <a href="./about.html">About Us</a>
         <a href="./doctor.html">Our Doctor</a>
-        <a href="./appointment.html">Appointment</a>
-        <a href="./contact.html">Contact</a>
+        <a href="./registration.php">Appointment</a>
+        <a href="./contact.html" class="active">Contact</a>
+        <a href="./pharmacy.html">Pharmacy</a>
+        <a href="./cart.html">Cart</a>
     </nav>
+
     <div class="search-box">
         <input type="text" placeholder="Search…">
     </div>
 </header>
 
+<!-- CONTACT CONTENT -->
 <div class="contact-box">
     <h2>Contact Mohit Hospital</h2>
 
     <div class="info">
 
         <div class="details">
-            <p><strong>📍 Address:</strong><br>
-            Mohit Hospital, Bangalore, India</p>
-
-            <p><strong>📞 Phone:</strong><br>
-            +91 77660 04292</p>
-
-            <p><strong>✉ Email:</strong><br>
-            support@mohithospital.com</p>
-
+            <p><strong>📍 Address:</strong><br>Mohit Hospital, Bangalore, India</p>
+            <p><strong>📞 Phone:</strong><br>+91 77660 04292</p>
+            <p><strong>✉ Email:</strong><br>support@mohithospital.com</p>
             <p><strong>🕐 Working Hours:</strong><br>
-            Monday – Sunday <br>
-            8:00 AM – 10:00 PM</p>
+                Monday – Sunday<br>8:00 AM – 10:00 PM
+            </p>
         </div>
 
         <div class="form-box">
-            <input type="text" placeholder="Full Name" required>
-            <input type="email" placeholder="Email Address" required>
-            <input type="tel" placeholder="Phone Number">
-            <textarea placeholder="Your Message…" rows="5"></textarea>
-            <button>Send Message</button>
-        </div>
-
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email Address" required>
+    <input type="tel" id="phone" placeholder="Phone Number">
+    <textarea id="message" placeholder="Your Message…" rows="5"></textarea>
+    <button onclick="saveToFile()">Send Message</button>
+</div>
     </div>
 </div>
 
+<!-- FOOTER -->
 <footer>
     <div class="sec">
         <h4>Mohit Hospital</h4>
@@ -207,7 +224,7 @@
     <div class="sec">
         <h4>Quick Links</h4>
         <a href="./index.html">Home</a>
-        <a href="./appointment.html">Appointment</a>
+        <a href="./registration.php">Appointment</a>
         <a href="./doctor.html">Doctors</a>
         <a href="./contact.html">Contact</a>
     </div>
@@ -219,6 +236,39 @@
         <p>✉ support@mohithospital.com</p>
     </div>
 </footer>
+
+<script>
+function saveToFile() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const message = document.getElementById("message").value;
+
+    if (!name || !email || !message) {
+        alert("Please fill required fields");
+        return;
+    }
+
+    const date = new Date().toLocaleString();
+
+    const content =
+`Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Message: ${message}
+Date: ${date}
+-----------------------------\n`;
+
+    const blob = new Blob([content], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "contact.txt";
+
+    link.click();
+
+    alert("Your message has been sent to Mohit Hospital. Thank you!");
+}
+</script>
 
 </body>
 </html>

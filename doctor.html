@@ -1,133 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Doctors | Mohit Hospital</title>
 
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+}
+
+/* NAVBAR */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 60px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo img {
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+}
+nav a {
+    text-decoration: none;
+    margin: 0 18px;
+    color: #333;
+    font-weight: 500;
+    font-size: 15px;
+}
+nav a:hover,
+nav a.active {
+    color: #0f6dfd;
+    border-bottom: 2px solid #0f6dfd;
+}
+
+.search-box input {
+    padding: 7px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    width: 150px;
+}
+
+/* DOCTORS SECTION */
+#doctors {
+    width:85%;
+    margin:70px auto;
+}
+
+#doctors h2 {
+    font-size:32px;
+    font-weight:700;
+    color:#0f172a;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+#doctors table {
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:8px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    overflow:hidden;
+}
+
+#doctors thead tr {
+    background:#0f6dfd;
+    color:white;
+    text-align:left;
+}
+
+#doctors th,
+#doctors td {
+    padding:14px;
+    border-bottom:1px solid #ddd;
+}
+
+#doctors tbody tr:nth-child(even) {
+    background:#f8fafc;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 8px;
+    }
+    nav {
+        justify-content:center;
+    }
+    #doctors {
+        width:95%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">
+        <img src="./logo.jpg" alt="Mohit Hospital Logo">
+    </div>
+
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./services.html">Services</a>
+        <a href="./about.html">About Us</a>
+        <a href="./doctor.html" class="active">Our Doctor</a>
+        <a href="./registration.php">Appointment</a>
+        <a href="./contact.html">Contact</a>
+        <a href="./pharmacy.html">Pharmacy</a>
+        <a href="./cart.html">Cart</a>
+    </nav>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search…">
+    </div>
+</header>
 
 <!-- DOCTORS TABLE SECTION -->
-<section id="doctors" style="width:85%; margin:70px auto;">
-    <h2 style="font-size:32px; font-weight:700; color:#0f172a; text-align:center; margin-bottom:25px;">
-        Our Doctors
-    </h2>
+<section id="doctors">
+    <h2>Our Doctors</h2>
 
-    <table
-        style="width:100%; border-collapse:collapse; background:white; border-radius:8px; box-shadow:0 4px 10px rgba(0,0,0,0.15); overflow:hidden;">
+    <table>
         <thead>
-            <tr style="background:#0f6dfd; color:white; text-align:left;">
-                <th style="padding:14px;">Doctor Name</th>
-                <th style="padding:14px;">Specialization</th>
-                <th style="padding:14px;">Visiting Hours</th>
-                <th style="padding:14px;">Contact</th>
+            <tr>
+                <th>Doctor Name</th>
+                <th>Specialization</th>
+                <th>Visiting Hours</th>
+                <th>Contact</th>
             </tr>
         </thead>
-
         <tbody>
-            <tr>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Arjun Mehta</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">General Physician</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Mon–Sat | 4PM–8PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9876543210</td>
-            </tr>
-
-            <tr style="background:#f8fafc;">
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Neha Kapoor</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Pediatrician</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Mon–Sat | 9AM–12PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9123456780</td>
-            </tr>
-
-            <tr>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Rahul Verma</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Orthopedic Surgeon</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Tue & Thu | 2PM–6PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9988776655</td>
-            </tr>
-
-            <tr style="background:#f8fafc;">
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Ananya Sharma</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Cardiologist</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Mon–Wed–Fri | 10AM–1PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9090909090</td>
-            </tr>
-            <tr>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Kavita Menon</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dermatologist</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Tue–Fri | 11AM–3PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9811122233</td>
-            </tr>
-
-            <tr style="background:#f8fafc;">
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Vivek Saini</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Neurologist</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Mon–Thu | 2PM–5PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9876501234</td>
-            </tr>
-
-            <tr>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Ayesha Khan</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Gynecologist</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Wed–Sat | 10AM–2PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9123678945</td>
-            </tr>
-
-            <tr style="background:#f8fafc;">
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Varun Desai</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">ENT Specialist</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Mon–Sun | 4PM–7PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9988001122</td>
-            </tr>
-
-            <tr>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Priya Natarajan</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Ophthalmologist (Eye)</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Tue–Sat | 9AM–1PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9012345678</td>
-            </tr>
-
-            <tr style="background:#f8fafc;">
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Sameer Patil</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Urologist</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Mon–Fri | 5PM–8PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9823456711</td>
-            </tr>
-            <tr>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Rohit Malhotra</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Nephrologist (Kidney)</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Tue–Fri | 3PM–7PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9812467800</td>
-            </tr>
-
-            <tr style="background:#f8fafc;">
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Meera Subramaniam</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Oncologist (Cancer)</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Mon–Thu | 10AM–2PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9876540091</td>
-            </tr>
-
-            <tr>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Faizan Ali</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Radiologist</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Mon–Sat | 1PM–5PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9700213366</td>
-            </tr>
-
-            <tr style="background:#f8fafc;">
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Sneha Reddy</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Psychiatrist</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Wed–Sat | 11AM–4PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9990011133</td>
-            </tr>
-
-            <tr>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Harshvardhan Ray</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Pulmonologist (Lungs)</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Tue–Sat | 2PM–6PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9098772211</td>
-            </tr>
-
-            <tr style="background:#f8fafc;">
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Dr. Ritu Garg</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Endocrinologist (Diabetes & Hormones)</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">Mon–Fri | 3PM–7PM</td>
-                <td style="padding:12px; border-bottom:1px solid #ddd;">9810011100</td>
-            </tr>
-
+            <tr><td>Dr. Arjun Mehta</td><td>General Physician</td><td>Mon–Sat | 4PM–8PM</td><td>9876543210</td></tr>
+            <tr><td>Dr. Neha Kapoor</td><td>Pediatrician</td><td>Mon–Sat | 9AM–12PM</td><td>9123456780</td></tr>
+            <tr><td>Dr. Rahul Verma</td><td>Orthopedic Surgeon</td><td>Tue & Thu | 2PM–6PM</td><td>9988776655</td></tr>
+            <tr><td>Dr. Ananya Sharma</td><td>Cardiologist</td><td>Mon–Wed–Fri | 10AM–1PM</td><td>9090909090</td></tr>
+            <tr><td>Dr. Kavita Menon</td><td>Dermatologist</td><td>Tue–Fri | 11AM–3PM</td><td>9811122233</td></tr>
+            <tr><td>Dr. Vivek Saini</td><td>Neurologist</td><td>Mon–Thu | 2PM–5PM</td><td>9876501234</td></tr>
+            <tr><td>Dr. Ayesha Khan</td><td>Gynecologist</td><td>Wed–Sat | 10AM–2PM</td><td>9123678945</td></tr>
+            <tr><td>Dr. Varun Desai</td><td>ENT Specialist</td><td>Mon–Sun | 4PM–7PM</td><td>9988001122</td></tr>
+            <tr><td>Dr. Priya Natarajan</td><td>Ophthalmologist</td><td>Tue–Sat | 9AM–1PM</td><td>9012345678</td></tr>
+            <tr><td>Dr. Sameer Patil</td><td>Urologist</td><td>Mon–Fri | 5PM–8PM</td><td>9823456711</td></tr>
+            <tr><td>Dr. Rohit Malhotra</td><td>Nephrologist</td><td>Tue–Fri | 3PM–7PM</td><td>9812467800</td></tr>
+            <tr><td>Dr. Meera Subramaniam</td><td>Oncologist</td><td>Mon–Thu | 10AM–2PM</td><td>9876540091</td></tr>
+            <tr><td>Dr. Faizan Ali</td><td>Radiologist</td><td>Mon–Sat | 1PM–5PM</td><td>9700213366</td></tr>
+            <tr><td>Dr. Sneha Reddy</td><td>Psychiatrist</td><td>Wed–Sat | 11AM–4PM</td><td>9990011133</td></tr>
+            <tr><td>Dr. Harshvardhan Ray</td><td>Pulmonologist</td><td>Tue–Sat | 2PM–6PM</td><td>9098772211</td></tr>
+            <tr><td>Dr. Ritu Garg</td><td>Endocrinologist</td><td>Mon–Fri | 3PM–7PM</td><td>9810011100</td></tr>
         </tbody>
     </table>
 </section>
+
+</body>
+</html>

@@ -1,37 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Mohit Hospital</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+}
+
+/* NAVBAR */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 60px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo img {
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+}
+nav a {
+    text-decoration: none;
+    margin: 0 18px;
+    color: #333;
+    font-weight: 500;
+    font-size: 15px;
+}
+nav a:hover,
+nav a.active {
+    color: #0f6dfd;
+    border-bottom: 2px solid #0f6dfd;
+}
+
+.search-box input {
+    padding: 7px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    width: 150px;
+}
+
+/* ABOUT SECTION */
+#about {
+    width:80%;
+    margin:60px auto;
+    background:white;
+    padding:28px 30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+#about h2 {
+    font-size:30px;
+    font-weight:700;
+    color:#0f172a;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+#about p {
+    font-size:16px;
+    color:#333;
+    line-height:1.6;
+    margin-bottom:14px;
+}
+
+#about h3 {
+    margin-top:25px;
+    font-size:20px;
+    color:#0f6dfd;
+}
+
+#about ul {
+    font-size:16px;
+    color:#333;
+    line-height:1.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 8px;
+    }
+    nav { justify-content:center; }
+    #about {
+        width:90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">
+        <img src="./logo.jpg" alt="Mohit Hospital Logo">
+    </div>
+
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./services.html">Services</a>
+        <a href="./about.html" class="active">About Us</a>
+        <a href="./doctor.html">Our Doctor</a>
+        <a href="./registration.php">Appointment</a>
+        <a href="./contact.html">Contact</a>
+        <a href="./pharmacy.html">Pharmacy</a>
+        <a href="./cart.html">Cart</a>
+    </nav>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search…">
+    </div>
+</header>
 
 <!-- ABOUT US SECTION -->
-<section id="about" style="width:80%; margin:60px auto; background:white; padding:28px 30px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.15);">
+<section id="about">
 
-    <h2 style="font-size:30px; font-weight:700; color:#0f172a; text-align:center; margin-bottom:20px;">
-        About Mohit Hospital
-    </h2>
+    <h2>About Mohit Hospital</h2>
 
-    <p style="font-size:16px; color:#333; line-height:1.6; margin-bottom:14px;">
-        Mohit Hospital is committed to providing world-class medical treatment with compassion, trust, and integrity. We believe in patient-centered healthcare supported by experienced doctors, innovative medical technologies, and modern hospital infrastructure.
+    <p>
+        Mohit Hospital is committed to providing world-class medical treatment with compassion, trust, and integrity.
+        We believe in patient-centered healthcare supported by experienced doctors, innovative medical technologies,
+        and modern hospital infrastructure.
     </p>
 
-    <p style="font-size:16px; color:#333; line-height:1.6; margin-bottom:14px;">
-        Our goal is to ensure every patient receives personalized medical attention, clear communication, and the best possible care throughout their treatment journey.
+    <p>
+        Our goal is to ensure every patient receives personalized medical attention, clear communication,
+        and the best possible care throughout their treatment journey.
     </p>
 
-    <h3 style="margin-top:25px; font-size:20px; color:#0f6dfd;">
-        Our Mission
-    </h3>
-    <p style="font-size:16px; color:#333; line-height:1.6;">
-        To make quality healthcare accessible and affordable for all, while ensuring medical excellence and compassionate support.
+    <h3>Our Mission</h3>
+    <p>
+        To make quality healthcare accessible and affordable for all,
+        while ensuring medical excellence and compassionate support.
     </p>
 
-    <h3 style="margin-top:25px; font-size:20px; color:#0f6dfd;">
-        Our Vision
-    </h3>
-    <p style="font-size:16px; color:#333; line-height:1.6;">
-        To become one of the most trusted and respected hospitals, known for exceptional patient care and world-class medical services.
+    <h3>Our Vision</h3>
+    <p>
+        To become one of the most trusted and respected hospitals,
+        known for exceptional patient care and world-class medical services.
     </p>
 
-    <h3 style="margin-top:25px; font-size:20px; color:#0f6dfd;">
-        Why Choose Mohit Hospital?
-    </h3>
-    <ul style="font-size:16px; color:#333; line-height:1.7;">
+    <h3>Why Choose Mohit Hospital?</h3>
+    <ul>
         <li>Highly experienced medical professionals</li>
         <li>24×7 emergency care</li>
         <li>Advanced diagnostic and laboratory equipment</li>
@@ -40,3 +166,6 @@
     </ul>
 
 </section>
+
+</body>
+</html>

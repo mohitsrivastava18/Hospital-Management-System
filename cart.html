@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cart | Mohit Hospital</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f5f7fa;
+    margin:0;
+}
+.container{
+    width:90%;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.15);
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th,td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+th{
+    background:#0f6dfd;
+    color:white;
+}
+.remove-btn{
+    padding:6px 12px;
+    background:red;
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+.remove-btn:hover{
+    background:darkred;
+}
+.pay-btn{
+    margin-top:20px;
+    padding:12px 20px;
+    background:#0f6dfd;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+.pay-btn:hover{
+    background:#0b50cb;
+}
+
+/* ===== PAYMENT MODAL ===== */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+.modal-content{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+    width:320px;
+}
+.modal-content img{
+    width:230px;
+    margin:15px 0;
+}
+.close{
+    margin-top:10px;
+    padding:8px 14px;
+    background:red;
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+.close:hover{
+    background:darkred;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🛒 Your Cart</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Medicine</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+    </table>
+
+    <h3 id="grandTotal"></h3>
+
+    <button class="pay-btn" onclick="openPayment()">Pay Now</button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let tbody = document.getElementById("cartBody");
+let total = 0;
+
+if(cart.length === 0){
+    tbody.innerHTML = "<tr><td colspan='5'>Cart is empty</td></tr>";
+}
+
+cart.forEach((item, index) => {
+    let row = document.createElement("tr");
+    let itemTotal = item.price * item.quantity;
+    total += itemTotal;
+
+    row.innerHTML = `
+        <td>${item.name}</td>
+        <td>₹${item.price}</td>
+        <td>${item.quantity}</td>
+        <td>₹${itemTotal}</td>
+        <td>
+            <button class="remove-btn" onclick="removeItem(${index})">
+                Remove
+            </button>
+        </td>
+    `;
+    tbody.appendChild(row);
+});
+
+document.getElementById("grandTotal").innerText =
+    "Grand Total: ₹" + total;
+
+function removeItem(index){
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+
+async function openPayment(){
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+    
+    // Change button text to indicate processing
+    const payBtn = document.querySelector(".pay-btn");
+    const originalText = payBtn.innerText;
+    payBtn.innerText = "Processing...";
+    payBtn.disabled = true;
+
+    try {
+        const response = await fetch("checkout.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ items: cart })
+        });
+        
+        const data = await response.json();
+        
+        if (data.url) {
+            window.location.href = data.url; // Redirect to Stripe Checkout
+        } else if (data.error) {
+            alert("Payment Error: " + data.error);
+        }
+    } catch (error) {
+        console.error("Error creating checkout session", error);
+        alert("An error occurred during payment processing.");
+    } finally {
+        payBtn.innerText = originalText;
+        payBtn.disabled = false;
+    }
+}
+</script>
+
+</body>
+</html>
